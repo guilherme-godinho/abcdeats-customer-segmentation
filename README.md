@@ -22,32 +22,32 @@ ABCDEats collected three months of order data across three cities (~31,700 custo
 
 ## Approach
 
-### 1. EDA — [`01_eda.ipynb`](01_eda.ipynb)
+### 1. EDA — [`Notebook 1-EDA.ipynb`](Notebook%201-EDA.ipynb)
 
 - Dataset of ~31,700 customers across 3 regions with 50+ features (demographics, order timing, cuisine spend, payment methods, promotions)
 - Identified missing values in `customer_age`, `first_order`, and `HR_0`; distributions, correlations, and regional patterns explored
 - Key finding: **22% of customers (6,908) made only one purchase** — separated for dedicated analysis to avoid bias
 
-### 2. Data Preparation Part 1 — [`02_data_preparation_part1.ipynb`](02_data_preparation_part1.ipynb)
+### 2. Data Preparation Part 1 — [`Notebook 2-Data Preparation_Part1.ipynb`](Notebook%202-Data%20Preparation_Part1.ipynb)
 
 - Missing value imputation: `customer_age` → mean; `first_order` → 0 (same-day as `last_order`); `HR_0` → discrepancy correction
 - Coherence checks across DOW and HR features
 - Feature engineering for visualisation: cuisine aggregations (Asian, Western, Healthy, Street Food/Snacks, Desserts & Beverages, Other); time-of-day buckets (midday, evening, late night)
 
-### 3. One-Time Customers — [`03_one_time_customers.ipynb`](03_one_time_customers.ipynb)
+### 3. One-Time Customers — [`Notebook 3-One time customers.ipynb`](Notebook%203-One%20time%20customers.ipynb)
 
 - Dedicated analysis of the 6,908 single-purchase customers (22% of data)
 - Average spend: **€14.18** per order; top cuisine: **Asian** (4,000+ orders)
 - Over 35% used a **delivery promotion** — key lever for reactivation campaigns
 - Separated from the core dataset to avoid skewing outlier treatment and clustering
 
-### 4. Data Preparation Part 2 — [`04_data_preparation_part2.ipynb`](04_data_preparation_part2.ipynb)
+### 4. Data Preparation Part 2 — [`Notebook 4- Data Preparation_Part2.ipynb`](Notebook%204-%20Data%20Preparation_Part2.ipynb)
 
 - Outlier treatment on the remaining 24,829 customers (78%) using IQR
 - Feature engineering: `total_spent`, `avg_spent_per_order`, `customer_lifetime`, `avg_days_between_orders`, cuisine and time-of-day aggregations
 - Feature reduction and RobustScaler transformation (chosen for skewed distributions)
 
-### 5. Modelling — [`05_modeling.ipynb`](05_modeling.ipynb)
+### 5. Modelling — [`Notebook 5- Modeling.ipynb`](Notebook%205-%20Modeling.ipynb)
 
 Three clustering algorithms tested across two independent perspectives:
 
@@ -68,7 +68,7 @@ Three clustering algorithms tested across two independent perspectives:
 
 **Selected:** Hierarchical Clustering (Ward linkage) for both perspectives — highest R² across both, best balance of metrics.
 
-### 6. Evaluation — [`06_evaluation.ipynb`](06_evaluation.ipynb)
+### 6. Evaluation — [`Notebook 6-Evaluation.ipynb`](Notebook%206-Evaluation.ipynb)
 
 - Two-stage merge: manual (business logic) + Hierarchical clustering
 - t-SNE visualisation of final clusters
@@ -91,13 +91,13 @@ Three clustering algorithms tested across two independent perspectives:
 ## Repository Structure
 
 ```
-├── 01_eda.ipynb                        # Data understanding & exploration
-├── 02_data_preparation_part1.ipynb     # Missing values, coherence, initial feature engineering
-├── 03_one_time_customers.ipynb         # Dedicated one-time customer analysis
-├── 04_data_preparation_part2.ipynb     # Outlier treatment, feature engineering, scaling
-├── 05_modeling.ipynb                   # K-Means, Mean-Shift, Hierarchical Clustering
-├── 06_evaluation.ipynb                 # Perspective merging, t-SNE, segment profiling
-├── figures/                            # Generated plots and visualisations
+├── Notebook 1-EDA.ipynb                        # Data understanding & exploration
+├── Notebook 2-Data Preparation_Part1.ipynb     # Missing values, coherence, initial feature engineering
+├── Notebook 3-One time customers.ipynb         # Dedicated one-time customer analysis
+├── Notebook 4- Data Preparation_Part2.ipynb    # Outlier treatment, feature engineering, scaling
+├── Notebook 5- Modeling.ipynb                  # K-Means, Mean-Shift, Hierarchical Clustering
+├── Notebook 6-Evaluation.ipynb                 # Perspective merging, t-SNE, segment profiling
+├── figures/                                    # Generated plots and visualisations
 ├── requirements.txt
 ├── .gitignore
 └── README.md
